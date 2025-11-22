@@ -103,7 +103,7 @@ function useMintMutation() {
       tx.moveCall({
         target: `${PACKAGE_ID}::marketplace::mint_nft`,
         arguments: [
-          tx.object(payload.collectionId),
+          tx.object(payload.collectionId, true),
           tx.pure.string(payload.name),
           tx.pure.string(payload.description),
           tx.pure.string(payload.imageUrl),

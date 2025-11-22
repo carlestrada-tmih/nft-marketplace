@@ -1,0 +1,7 @@
+Config file ["C:\\Users\\CarlAtMIH\\.sui\\sui_config\\client.yaml"] doesn't exist, do you want to connect to a Sui Full node server [y/N]?y
+Sui Full node server URL (Defaults to Sui Testnet if not specified) : https://fullnode.devnet.sui.io
+Environment alias for [https://fullnode.devnet.sui.io] : devnet
+Select key scheme to generate keypair (0 for ed25519, 1 for secp256k1, 2: for secp256r1):
+0
+Generated new keypair and alias for address with scheme "ed25519" [pedantic-avanturine: 0x1c266f51d7a2dfe7dc8288e2a6e8fc6ebb229796004318197e120ae3d0563ce3]
+Secret Recovery Phrase : [found notable suggest execute twice busy uniform admit knock poem field stomach]
