@@ -33,11 +33,9 @@ export function ListingBoard() {
       {data.map((listing) => (
         <article key={listing.id} className="listing-card">
           {listing.nft?.imageUrl && <img src={listing.nft.imageUrl} alt={listing.nft.name} />}
-          <div>
-            <h3>{listing.nft?.name ?? 'Marketplace NFT'}</h3>
-            <p className="muted">{listing.nft?.description}</p>
-            <p className="price">{listing.priceDisplay}</p>
-          </div>
+          <h3>{listing.nft?.name ?? 'Marketplace NFT'}</h3>
+          <p className="muted">{listing.nft?.description}</p>
+          <p className="price">{listing.priceDisplay}</p>
           <div className="actions">
             <button
               disabled={!FEATURE_FLAGS.enableBuy || buyMutation.isPending}

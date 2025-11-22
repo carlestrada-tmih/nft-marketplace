@@ -25,17 +25,20 @@ const parseListing = (content: SuiMoveObject): Listing | null => {
   const fields = content.fields as any
   if (!fields) return null
   const price = BigInt(fields.price)
-  const nftOption = fields.nft?.fields
-  const nft =
-    nftOption && nftOption.some
-      ? {
-          id: nftOption.some.fields.id.id,
-          name: nftOption.some.fields.name,
-          description: nftOption.some.fields.description,
-          imageUrl: nftOption.some.fields.image_url,
-          royaltyBps: Number(nftOption.some.fields.royalty_bps),
-        }
-      : undefined
+  
+  // The NFT has a nested structure with type and fields
+  const nftData = fields.nft?.fields
+  
+  let nft = undefined
+  if (nftData) {
+    nft = {
+      id: nftData.id?.id || nftData.id,
+      name: nftData.name || '',
+      description: nftData.description || '',
+      imageUrl: nftData.image_url || '',
+      royaltyBps: Number(nftData.royalty_bps) || 0,
+    }
+  }
 
   return {
     id: fields.id.id,
@@ -74,7 +77,10 @@ export function useMarketplaceListings() {
 
       const listings = await client.multiGetObjects({
         ids: listingIds,
-        options: { showContent: true },
+        options: { 
+          showContent: true,
+          showBcs: false,
+        },
       })
 
       return listings
